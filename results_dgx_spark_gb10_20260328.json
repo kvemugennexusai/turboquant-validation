@@ -1,0 +1,79 @@
+{
+  "timestamp": "2026-03-28T20:30:00",
+  "platform": "dgx_spark_gb10",
+  "system": "Linux 6.8.0 aarch64",
+  "python": "3.12.3",
+  "pytorch": "2.10.0+cpu",
+  "device": "CPU (CUDA pending — NGC container download in progress)",
+  "gpu": "NVIDIA GB10 (Grace-Blackwell SoC)",
+  "cuda_version": "13.0",
+  "driver_version": "580.126.09",
+  "memory_available_gb": 118.7,
+  "memory_total_gb": 128,
+  "memory_architecture": "Unified (CPU+GPU share pool)",
+  "nvidia_smi_memory": "Not Supported (expected for GB10 unified memory)",
+  "notes": [
+    "GB10 is Grace-Blackwell SoC with unified memory — nvidia-smi cannot report discrete VRAM",
+    "CUDA 13.0 / sm_100 (Blackwell) requires NGC container or custom PyTorch build",
+    "All tests run on CPU path pending CUDA-aware PyTorch",
+    "tegrastats not available on this image (full Ubuntu desktop, not JetPack)"
+  ],
+  "tests": {
+    "t1_codebook": {
+      "status": "PASS",
+      "data": {
+        "2bit": {"centroids": 4, "mse_per_coord": 0.000906},
+        "3bit": {"centroids": 8, "mse_per_coord": 0.000265},
+        "4bit": {"centroids": 16, "mse_per_coord": 0.000073}
+      }
+    },
+    "t2_rotation": {
+      "status": "PASS",
+      "orthogonality_error": 5.96e-07
+    },
+    "t3_mse_distortion": {
+      "status": "PASS",
+      "paper_match_dim256_total_mse": 0.034256,
+      "data": {
+        "dim64":  {"mse": 0.003145, "cos_sim": 0.696610, "status": "PASS"},
+        "dim128": {"mse": 0.000266, "cos_sim": 0.945448, "status": "PASS"},
+        "dim256": {"mse": 0.000116, "cos_sim": 0.978296, "status": "PASS"}
+      }
+    },
+    "t4_bit_scaling": {
+      "status": "PASS",
+      "monotonic": true,
+      "data": {
+        "2bit": {"mse": 0.001105, "cos_sim": 0.845589},
+        "3bit": {"mse": 0.000339, "cos_sim": 0.931216},
+        "4bit": {"mse": 0.000079, "cos_sim": 0.977727}
+      }
+    },
+    "t5_compression": {
+      "status": "PASS",
+      "ratio": 5.333,
+      "data": {
+        "dim64":  {"fp16_bytes": 128,  "tq3_bytes": 24, "ratio": 5.333},
+        "dim128": {"fp16_bytes": 256,  "tq3_bytes": 48, "ratio": 5.333},
+        "dim256": {"fp16_bytes": 512,  "tq3_bytes": 96, "ratio": 5.333}
+      }
+    },
+    "t6_unbiasedness": {
+      "status": "PENDING",
+      "note": "Test interrupted — TurboQuantProd.attention_score arg order fix applied in subsequent session"
+    },
+    "t7_batch_kv": {
+      "status": "PENDING",
+      "note": "Pending rerun with fixed test script"
+    },
+    "t8_long_context": {
+      "status": "PENDING",
+      "note": "Pending rerun with fixed test script"
+    }
+  },
+  "summary": {
+    "passed": 5,
+    "total": 8,
+    "pending": 3
+  }
+}

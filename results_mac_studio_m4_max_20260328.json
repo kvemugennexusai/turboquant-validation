@@ -1,0 +1,87 @@
+{
+  "timestamp": "2026-03-28T21:15:00",
+  "platform": "mac_studio_m4_max",
+  "system": "macOS Darwin arm64",
+  "python": "3.14.3",
+  "pytorch": "2.11.0",
+  "device": "Apple MPS",
+  "chip": "Apple M4 Max",
+  "memory_available_gb": 10.5,
+  "memory_total_gb": 64,
+  "memory_architecture": "Unified (CPU+GPU share pool)",
+  "mps_available": true,
+  "tests": {
+    "t1_codebook": {
+      "status": "PASS",
+      "data": {
+        "2bit": {"centroids": 4, "mse_per_coord": 0.000906},
+        "3bit": {"centroids": 8, "mse_per_coord": 0.000265},
+        "4bit": {"centroids": 16, "mse_per_coord": 0.000073}
+      }
+    },
+    "t2_rotation": {
+      "status": "PASS",
+      "orthogonality_error": 4.17e-07
+    },
+    "t3_mse_distortion": {
+      "status": "PASS",
+      "paper_match_dim256_total_mse": 0.034256,
+      "data": {
+        "dim64":  {"mse": 0.003145, "cos_sim": 0.696610, "status": "PASS"},
+        "dim128": {"mse": 0.000266, "cos_sim": 0.945448, "status": "PASS"},
+        "dim256": {"mse": 0.000116, "cos_sim": 0.978296, "status": "PASS"}
+      }
+    },
+    "t4_bit_scaling": {
+      "status": "PASS",
+      "monotonic": true,
+      "data": {
+        "2bit": {"mse": 0.001105, "cos_sim": 0.845589},
+        "3bit": {"mse": 0.000339, "cos_sim": 0.931216},
+        "4bit": {"mse": 0.000079, "cos_sim": 0.977727}
+      }
+    },
+    "t5_compression": {
+      "status": "PASS",
+      "ratio": 5.333,
+      "data": {
+        "dim64":  {"fp16_bytes": 128,  "tq3_bytes": 24, "ratio": 5.333},
+        "dim128": {"fp16_bytes": 256,  "tq3_bytes": 48, "ratio": 5.333},
+        "dim256": {"fp16_bytes": 512,  "tq3_bytes": 96, "ratio": 5.333}
+      }
+    },
+    "t6_unbiasedness": {
+      "status": "PASS",
+      "mean_bias": -0.005348,
+      "std_dev": 0.036901,
+      "trials": 200,
+      "threshold": 0.01
+    },
+    "t7_batch_kv": {
+      "status": "PASS",
+      "shape": [512, 32, 128],
+      "time_ms": 5.7,
+      "batch_mse": 0.000265,
+      "cos_sim_mean": 0.966184,
+      "fp16_kb": 4096.0,
+      "tq3_kb": 768.0,
+      "compression": 5.33
+    },
+    "t8_long_context": {
+      "status": "PASS",
+      "data": {
+        "4096":   {"fp16_mb": 32.0,   "tq3_mb": 6.0,   "saved_mb": 26.0,   "ratio": 5.33},
+        "16384":  {"fp16_mb": 128.0,  "tq3_mb": 24.0,  "saved_mb": 104.0,  "ratio": 5.33},
+        "65536":  {"fp16_mb": 512.0,  "tq3_mb": 96.0,  "saved_mb": 416.0,  "ratio": 5.33},
+        "131072": {"fp16_mb": 1024.0, "tq3_mb": 192.0, "saved_mb": 832.0,  "ratio": 5.33},
+        "262144": {"fp16_mb": 2048.0, "tq3_mb": 384.0, "saved_mb": 1664.0, "ratio": 5.33},
+        "524288": {"fp16_mb": 4096.0, "tq3_mb": 768.0, "saved_mb": 3328.0, "ratio": 5.33}
+      }
+    }
+  },
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "pending": 0
+  }
+}
